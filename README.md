@@ -15,7 +15,7 @@ It stores information about patients, doctors, departments, appointments, medica
 - Maintain data integrity using primary keys, foreign keys, and unique constraints.
 - Use views to organize appointment information.
 - Use indexes to improve query performance.
-- Provide a limited-access database user script.
+- Provide database roles and a limited-access database user script.
 
 ## Database Tables
 
@@ -37,27 +37,90 @@ It stores information about patients, doctors, departments, appointments, medica
 
 ## Requirements
 
+- Ubuntu Linux.
 - MySQL Server 8.0 or later.
 - MySQL command-line client.
+- Git.
+- A user account with permission to run MySQL commands using `sudo`.
 
-## Database Setup
+## Installation and Database Setup
 
-Run the following commands from the project folder:
+### 1. Install the required software
+
+```bash
+sudo apt update
+sudo apt install mysql-server git -y
+sudo systemctl enable --now mysql
+```
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/arockia-dassm-bit/database-project.git
+cd database-project
+```
+
+### 3. Run the setup script
 
 ```bash
 chmod +x scripts/setup.sh scripts/reset.sh
 ./scripts/setup.sh
 ```
-Run the setup script on a fresh database. Do not run it repeatedly on an existing populated database.
+
+The setup script creates the database, creates the tables, applies constraints, inserts the original and additional seed data, creates views, and creates indexes.
+
+**Important:** Run the setup script on a fresh database. It is not designed to be run repeatedly on an existing populated database.
 
 ## SQL Query Portfolio
 
-The file `sql/05_queries.sql` demonstrates SELECT statements, filtering, sorting, joins, aggregate functions, GROUP BY, HAVING, subqueries, NULL values, and business questions.
+The file `sql/05_queries.sql` demonstrates:
+
+- SELECT statements
+- Filtering with WHERE
+- Sorting with ORDER BY
+- Multi-table JOIN operations
+- Aggregate functions
+- GROUP BY and HAVING
+- Subqueries
+- NULL value queries
+- Business-related questions
+
+To execute the query portfolio:
+
+```bash
+sudo mysql clinic_appointment < sql/05_queries.sql
+```
+
+## Views and Indexes
+
+- `sql/06_views.sql` creates database views.
+- `sql/07_indexes.sql` creates indexes to support query performance.
+
+These scripts are included in the main setup process.
 
 ## Security
 
-The file `sql/08_security.sql` creates a database user with limited permissions. Change its example password before running the script.
+The file `sql/08_security.sql` contains database roles, permissions, and a limited-access database user.
+
+Change the example password in this file before executing it. The security script is separate from the main setup process.
+
+## Resetting the Database
+
+The script `scripts/reset.sh` deletes the existing `clinic_appointment` database and rebuilds it.
+
+**Warning:** Running this script permanently deletes the current database before rebuilding it. Use it only when you intentionally want to reset the database.
 
 ## Documentation
 
-Additional documentation is available in the `docs/` folder, including the proposal, requirements, business rules, ERDs, logical schema, data dictionary, normalization, and integrity rules.
+Additional documentation is available in the `docs/` folder, including:
+
+- Project proposal
+- Requirements
+- Business rules
+- Data dictionary
+- Normalization
+- Integrity rules
+- Security
+- Performance
+- Backup and restore
+- Conceptual and logical ERD diagrams
