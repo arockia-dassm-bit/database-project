@@ -21,3 +21,10 @@ TO 'reporting_role';
 GRANT SELECT, INSERT, UPDATE
 ON clinic_appointment.APPOINTMENT
 TO 'clinic_staff_role';
+
+-- Additional database roles
+CREATE ROLE IF NOT EXISTS 'reporting_role';
+CREATE ROLE IF NOT EXISTS 'clinic_staff_role';
+GRANT SELECT ON clinic_appointment.appointment_schedule TO 'reporting_role';
+GRANT SELECT ON clinic_appointment.doctor_appointment_summary TO 'reporting_role';
+GRANT SELECT, INSERT, UPDATE ON clinic_appointment.APPOINTMENT TO 'clinic_staff_role';

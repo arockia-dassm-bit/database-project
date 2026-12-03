@@ -1,10 +1,15 @@
 
--- 06_views.sql
--- Views for the clinic appointment database
+-- ============================================
+-- File: 06_views.sql
+-- Project: Clinic Appointment Database
+-- Purpose: Create database views
+-- ============================================
 
 USE clinic_appointment;
 
--- View 1: Appointment schedule with patient and doctor names
+-- View 1: Display appointment details
+-- with patient and doctor names.
+
 CREATE OR REPLACE VIEW appointment_schedule AS
 SELECT
     a.Appointment_ID,
@@ -22,7 +27,8 @@ JOIN PATIENT p
 JOIN DOCTOR d
     ON a.Doctor_ID = d.Doctor_ID;
 
--- View 2: Appointment count for each doctor
+-- View 2: Count appointments for each doctor.
+
 CREATE OR REPLACE VIEW doctor_appointment_summary AS
 SELECT
     d.Doctor_ID,

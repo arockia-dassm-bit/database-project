@@ -39,7 +39,7 @@ VALUES
 (7, 7, 6, '2026-11-18', '13:30:00', 'Completed', 'Neurological examination'),
 (8, 8, 2, '2026-11-19', '14:00:00', 'Scheduled', 'Child health consultation'),
 (9, 9, 4, '2026-11-20', '09:00:00', 'Scheduled', 'Heart health consultation'),
-(10, 10, 3, '2026-11-21', '15:00:00', 'Scheduled', 'Headache consultation', NULL);
+(10, 10, 3, '2026-11-21', '15:00:00', 'Scheduled', NULL);
 
 -- Add 5 new medical records
 INSERT INTO MEDICAL_RECORD
